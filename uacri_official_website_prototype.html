@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Universal Art & Craft Research Institute (UACRI) | Kolkata</title>
+
+  <!-- Google Fonts: Playfair Display (Serif) + Plus Jakarta Sans (Sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF6F0',
+            ivoryDark: '#F2EAE0',
+            terracotta: '#B84A39',
+            terracottaDark: '#963829',
+            maroon: '#5C1F2E',
+            maroonDark: '#431520',
+            saffron: '#D99B26',
+            saffronLight: '#F3D28B',
+            charcoal: '#2B2625',
+            muted: '#615855'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            warm: '0 12px 32px -12px rgba(92, 31, 46, 0.14)',
+            card: '0 8px 24px -10px rgba(43, 38, 37, 0.10)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom CSS: Kantha stitch borders, subtle handloom patterns, and animations -->
+  <style>
+    :root {
+      --bg-ivory: #FAF6F0;
+      --accent-terracotta: #B84A39;
+      --accent-maroon: #5C1F2E;
+      --accent-saffron: #D99B26;
+      --text-charcoal: #2B2625;
+    }
+
+    body {
+      background-color: var(--bg-ivory);
+      color: var(--text-charcoal);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle handloom weave background texture */
+    .handloom-bg {
+      background-image:
+        linear-gradient(to right, rgba(92, 31, 46, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(184, 74, 57, 0.03) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Bengal Kantha running-stitch border motif */
+    .kantha-border {
+      height: 10px;
+      background-image: repeating-linear-gradient(
+        90deg,
+        #B84A39 0px,
+        #B84A39 14px,
+        transparent 14px,
+        transparent 22px,
+        #D99B26 22px,
+        #D99B26 32px,
+        transparent 32px,
+        transparent 40px,
+        #5C1F2E 40px,
+        #5C1F2E 54px,
+        transparent 54px,
+        transparent 62px
+      );
+    }
+
+    .kantha-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .kantha-divider::before,
+    .kantha-divider::after {
+      content: '';
+      height: 2px;
+      width: 56px;
+      background: repeating-linear-gradient(
+        90deg,
+        #B84A39 0,
+        #B84A39 8px,
+        transparent 8px,
+        transparent 13px
+      );
+    }
+
+    /* Smooth card lift */
+    .craft-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+    }
+    .craft-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 34px -14px rgba(92, 31, 46, 0.18);
+    }
+
+    /* Active filter button */
+    .filter-btn.active {
+      background-color: #5C1F2E;
+      color: #FAF6F0;
+      border-color: #5C1F2E;
+    }
+
+    /* Subtle floating animation for decorative hero badge */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-slow {
+      animation: gentleFloat 5s ease-in-out infinite;
+    }
+
+    /* Toast notification */
+    #toast {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta/20 selection:text-maroon">
+
+  <!-- Top Heritage Announcement Strip -->
+  <div class="bg-maroon text-ivory text-xs sm:text-sm py-2 px-4 text-center tracking-wide">
+    <span class="inline-flex items-center gap-2 flex-wrap justify-center">
+      <span class="w-2 h-2 rounded-full bg-saffron inline-block"></span>
+      <span>Grassroots Women Empowerment &amp; Heritage Crafts Initiative &bull; Kolkata, West Bengal</span>
+      <a href="#get-involved" class="underline decoration-saffron underline-offset-4 hover:text-saffronLight font-medium">Partner with UACRI &rarr;</a>
+    </span>
+  </div>
+
+  <!-- 1. STICKY NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-maroon/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Logo Placeholder & Organization Name (Replace SVG with your final logo <img>) -->
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-full bg-maroon text-saffron flex items-center justify-center shadow-sm border-2 border-saffron/60 group-hover:scale-105 transition-transform">
+            <!-- Heritage Lotus / Loom SVG Mark -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3c2.5 3 4 6 4 9a4 4 0 0 1-8 0c0-3 1.5-6 4-9Z" />
+              <path d="M12 16c-3.5 0-6.5-1.5-8.5-4.5 2.5-.5 5 .2 6.8 1.7" />
+              <path d="M12 16c3.5 0 6.5-1.5 8.5-4.5-2.5-.5-5 .2-6.8 1.7" />
+              <path d="M6 19.5h12" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="font-serif font-bold text-lg sm:text-xl text-maroon tracking-tight block">UACRI</span>
+            <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-muted font-medium block">Universal Art &amp; Craft Research Institute</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-charcoal/90" aria-label="Main Navigation">
+          <a href="#about" class="hover:text-terracotta transition-colors">About</a>
+          <a href="#programmes" class="hover:text-terracotta transition-colors">Programmes</a>
+          <a href="#gallery" class="hover:text-terracotta transition-colors">Heritage Crafts</a>
+          <a href="#impact" class="hover:text-terracotta transition-colors">Impact</a>
+          <a href="#stories" class="hover:text-terracotta transition-colors">Stories</a>
+          <a href="#contact" class="hover:text-terracotta transition-colors">Contact</a>
+        </nav>
+
+        <!-- Primary Action Button + Mobile Toggle -->
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            onclick="openModal('donate')"
+            class="hidden sm:inline-flex items-center gap-2 bg-terracotta hover:bg-terracottaDark text-ivory font-semibold text-sm px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            Support / Donate
+          </button>
+
+          <!-- Mobile Hamburger Button -->
+          <button
+            type="button"
+            id="mobileMenuBtn"
+            aria-label="Toggle Menu"
+            aria-expanded="false"
+            class="lg:hidden p-2.5 rounded-xl border border-maroon/20 text-maroon hover:bg-maroon/5 transition-colors"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-ivory border-t border-maroon/10 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+      <a href="#about" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-ivoryDark font-medium">About</a>
+      <a href="#programmes" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-ivoryDark font-medium">Programmes</a>
+      <a href="#gallery" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-ivoryDark font-medium">Heritage Crafts</a>
+      <a href="#impact" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-ivoryDark font-medium">Impact</a>
+      <a href="#stories" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-ivoryDark font-medium">Stories of Change</a>
+      <a href="#contact" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-ivoryDark font-medium">Contact</a>
+      <button
+        type="button"
+        onclick="openModal('donate')"
+        class="w-full mt-2 bg-terracotta hover:bg-terracottaDark text-ivory font-semibold py-3 rounded-full shadow-md"
+      >
+        Support / Donate
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- 2. HERO SECTION -->
+    <section class="relative handloom-bg overflow-hidden">
+      <!-- Subtle decorative warm glow -->
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-saffron/15 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-terracotta/10 blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Left Column: Copy & CTAs -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-maroon/5 border border-maroon/15 text-maroon text-xs sm:text-sm font-semibold tracking-wide">
+              <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+              Kolkata-Based Non-Profit Organization
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[58px] font-bold text-maroon leading-[1.12] tracking-tight">
+              Empowering Women. <br class="hidden sm:block" />
+              <span class="text-terracotta italic font-semibold">Preserving Heritage.</span> <br class="hidden sm:block" />
+              Building Livelihoods.
+            </h1>
+
+            <p class="text-base sm:text-lg text-muted max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              Universal Art &amp; Craft Research Institute (UACRI) works alongside women artisans and rural communities across Kolkata and West Bengal—blending vocational skill training, traditional Bengal crafts, and sustainable community welfare.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+              <a
+                href="#programmes"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-maroon hover:bg-maroonDark text-ivory font-semibold px-7 py-3.5 rounded-full shadow-warm transition-all"
+              >
+                Explore Programmes
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+              <button
+                type="button"
+                onclick="openModal('partner')"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-transparent hover:bg-terracotta/10 text-terracotta border-2 border-terracotta font-semibold px-7 py-3 rounded-full transition-all"
+              >
+                Partner With Us
+              </button>
+            </div>
+
+            <!-- Subtle trust line -->
+            <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-muted">
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-saffron" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>
+                Women-Led Self-Help Groups
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-saffron" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>
+                Bengal Heritage Crafts
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-saffron" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>
+                Direct Community Impact
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Column: Artistic Heritage Framed Visual -->
+          <div class="lg:col-span-5 relative flex justify-center">
+            <div class="relative w-full max-w-md">
+              <!-- Outer offset decorative border -->
+              <div class="absolute -inset-3 rounded-[2rem] border-2 border-dashed border-saffron/70 pointer-events-none"></div>
+
+              <!-- Main Visual Card (Swap placeholder SVG/art with real photo later) -->
+              <div class="relative rounded-[1.75rem] bg-gradient-to-br from-maroon via-[#712737] to-terracotta p-6 sm:p-8 text-ivory shadow-warm overflow-hidden">
+                <!-- Background Mandala SVG motif -->
+                <svg class="absolute -right-14 -bottom-14 w-64 h-64 text-saffron/15" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2">
+                  <circle cx="100" cy="100" r="85" stroke-dasharray="6 6"/>
+                  <circle cx="100" cy="100" r="65" />
+                  <circle cx="100" cy="100" r="45" stroke-dasharray="4 4"/>
+                  <circle cx="100" cy="100" r="22" />
+                  <path d="M100 15L110 80L175 100L110 120L100 185L90 120L25 100L90 80Z" />
+                </svg>
+
+                <div class="relative z-10 space-y-6">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs uppercase tracking-[0.2em] text-saffronLight font-semibold">Craft &amp; Dignity</span>
+                    <span class="w-8 h-8 rounded-full border border-saffronLight/50 flex items-center justify-center text-saffronLight text-xs font-serif">WB</span>
+                  </div>
+
+                  <!-- Stylized Artistic Illustration of Artisan Weaving & Heritage -->
+                  <div class="rounded-2xl bg-ivory/10 backdrop-blur-sm border border-ivory/20 p-5 text-center">
+                    <svg class="w-full h-44 mx-auto" viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Decorative illustration of Bengal handloom and pottery heritage">
+                      <!-- Warm Sun / Halo -->
+                      <circle cx="160" cy="82" r="56" fill="#D99B26" fill-opacity="0.22" />
+                      <circle cx="160" cy="82" r="42" stroke="#F3D28B" stroke-width="1.5" stroke-dasharray="5 5" />
+                      <!-- Terracotta Vessel -->
+                      <path d="M126 142C126 122 140 112 146 100H174C180 112 194 122 194 142C194 156 181 164 160 164C139 164 126 156 126 142Z" fill="#FAF6F0" fill-opacity="0.92"/>
+                      <path d="M142 100H178L182 90H138L142 100Z" fill="#F3D28B"/>
+                      <path d="M133 136Q160 148 187 136" stroke="#B84A39" stroke-width="2.5" stroke-dasharray="4 3"/>
+                      <path d="M138 148Q160 158 182 148" stroke="#5C1F2E" stroke-width="2"/>
+                      <!-- Kantha Stitched Leaves -->
+                      <path d="M98 152C76 138 66 112 72 90C94 98 110 120 98 152Z" fill="#D99B26" fill-opacity="0.85"/>
+                      <path d="M222 152C244 138 254 112 248 90C226 98 210 120 222 152Z" fill="#D99B26" fill-opacity="0.85"/>
+                      <!-- Handloom Threads -->
+                      <line x1="40" y1="30" x2="280" y2="30" stroke="#F3D28B" stroke-width="1.5" stroke-dasharray="8 6"/>
+                      <line x1="60" y1="168" x2="260" y2="168" stroke="#FAF6F0" stroke-opacity="0.5" stroke-width="1.5"/>
+                    </svg>
+                    <p class="font-serif italic text-lg text-ivory mt-2">“When a woman learns a craft, an entire community flourishes.”</p>
+                  </div>
+
+                  <div class="grid grid-cols-3 gap-3 text-center pt-1">
+                    <div class="bg-black/15 rounded-xl p-2.5">
+                      <div class="font-serif font-bold text-saffronLight text-lg">Kantha</div>
+                      <div class="text-[11px] text-ivory/80">Embroidery</div>
+                    </div>
+                    <div class="bg-black/15 rounded-xl p-2.5">
+                      <div class="font-serif font-bold text-saffronLight text-lg">Terracotta</div>
+                      <div class="text-[11px] text-ivory/80">Clay Craft</div>
+                    </div>
+                    <div class="bg-black/15 rounded-xl p-2.5">
+                      <div class="font-serif font-bold text-saffronLight text-lg">Handloom</div>
+                      <div class="text-[11px] text-ivory/80">Weaving</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Floating Highlight Pill -->
+              <div class="float-slow absolute -bottom-4 -left-4 sm:-left-6 bg-ivory border border-maroon/15 rounded-2xl px-4 py-2.5 shadow-card flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-saffron/20 text-maroon flex items-center justify-center font-bold text-sm">
+                  SHG
+                </div>
+                <div class="text-left leading-tight">
+                  <div class="text-xs font-bold text-maroon">Grassroots Network</div>
+                  <div class="text-[11px] text-muted">Across Kolkata &amp; Rural Bengal</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Kantha Stitch Border Accent -->
+      <div class="kantha-border w-full opacity-90"></div>
+    </section>
+
+    <!-- 3. ABOUT UACRI -->
+    <section id="about" class="py-16 sm:py-24 bg-ivory">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center space-y-4">
+          <div class="kantha-divider text-xs uppercase tracking-[0.2em] font-semibold text-terracotta">About UACRI</div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-maroon">
+            Rooted in Heritage, Driven by Women’s Leadership
+          </h2>
+          <p class="text-muted text-base sm:text-lg leading-relaxed">
+            Founded in Kolkata, the <strong>Universal Art &amp; Craft Research Institute (UACRI)</strong> bridges traditional Indian craftsmanship with modern livelihood opportunities. We nurture self-reliance through skill training, artisan research, and inclusive community welfare programs.
+          </p>
+        </div>
+
+        <!-- Mission & Vision Cards -->
+        <div class="grid md:grid-cols-2 gap-8 mt-12">
+          <!-- Mission Card -->
+          <article class="bg-white/80 rounded-3xl p-8 border border-maroon/10 shadow-card relative overflow-hidden group">
+            <div class="absolute top-0 left-0 w-2 h-full bg-terracotta"></div>
+            <div class="w-12 h-12 rounded-2xl bg-terracotta/10 text-terracotta flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18l6 6m-6-6l-6 6" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-maroon mb-3">Our Mission</h3>
+            <p class="text-muted leading-relaxed">
+              To empower women from underserved urban and rural communities across West Bengal by equipping them with market-ready vocational skills, financial literacy, and dignified livelihood pathways anchored in traditional art and craft.
+            </p>
+          </article>
+
+          <!-- Vision Card -->
+          <article class="bg-white/80 rounded-3xl p-8 border border-maroon/10 shadow-card relative overflow-hidden group">
+            <div class="absolute top-0 left-0 w-2 h-full bg-saffron"></div>
+            <div class="w-12 h-12 rounded-2xl bg-saffron/15 text-maroon flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2a7 7 0 017 7c0 2.5-1.5 4.7-3 6l-1 4h-6l-1-4c-1.5-1.3-3-3.5-3-6a7 7 0 017-7z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 21h6" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-maroon mb-3">Our Vision</h3>
+            <p class="text-muted leading-relaxed">
+              A thriving, equitable society where women lead resilient households and Bengal’s timeless artistic heritage—from Kantha embroidery to terracotta and bamboo craft—is celebrated, preserved, and economically sustainable.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CORE PROGRAMMES -->
+    <section id="programmes" class="py-16 sm:py-24 bg-ivoryDark border-y border-maroon/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center space-y-4">
+          <div class="kantha-divider text-xs uppercase tracking-[0.2em] font-semibold text-terracotta">What We Do</div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-maroon">Our Four Core Programmes</h2>
+          <p class="text-muted text-base sm:text-lg">
+            Holistic, community-first initiatives designed to create lasting economic independence and preserve regional craft ecosystems.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+
+          <!-- Programme 1: Women Empowerment -->
+          <div class="craft-card bg-ivory rounded-3xl p-6 border border-maroon/10 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-maroon text-saffronLight flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-maroon mb-2">Women Empowerment</h3>
+              <p class="text-sm text-muted leading-relaxed mb-4">
+                Building confidence, collective voice, and economic agency through grassroots women-led collectives.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-maroon/5 text-maroon border border-maroon/10">SHGs</span>
+              <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-maroon/5 text-maroon border border-maroon/10">Financial Literacy</span>
+              <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-maroon/5 text-maroon border border-maroon/10">Leadership</span>
+            </div>
+          </div>
+
+          <!-- Programme 2: Vocational Skill Training -->
+          <div class="craft-card bg-ivory rounded-3xl p-6 border border-maroon/10 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-terracotta text-ivory flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"/>
+                </svg>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-maroon mb-2">Vocational Skill Training</h3>
+              <p class="text-sm text-muted leading-relaxed mb-4">
+                Hands-on livelihood workshops preparing women for employment and micro-enterprise ownership.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-terracotta/10 text-terracottaDark border border-terracotta/15">Tailoring</span>
+              <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-terracotta/10 text-terracottaDark border border-terracotta/15">Digital Skills</span>
+              <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-terracotta/10 text-terracottaDark border border-terracotta/15">Entrepreneurship</span>
+            </div>
+          </div>
+
+          <!-- Programme 3: Art & Craft Heritage -->
+          <div class="craft-card bg-ivory rounded-3xl p-6 border border-maroon/10 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-saffron text-maroon flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+                </svg>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-maroon mb-2">Art &amp; Craft Heritage</h3>
+              <p class="text-sm text-muted leading-relaxed mb-4">
+                Researching, reviving, and connecting authentic Bengal crafts with contemporary global markets.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-saffron/20 text-maroon border border-saffron/30">Kantha Stitch</span>
+              <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-saffron/20 text-maroon border border-saffron/30">Terracotta</span>
+              <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-saffron/20 text-maroon border border-saffron/30">Bamboo &amp; Jute</span>
+            </div>
+          </div>
+
+          <!-- Programme 4: Community Welfare -->
+          <div class="craft-card bg-ivory rounded-3xl p-6 border border-maroon/10 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-charcoal text-saffronLight flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                </svg>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-maroon mb-2">Community Welfare</h3>
+              <p class="text-sm text-muted leading-relaxed mb-4">
+                Strengthening families through health camps, educational support, and rural outreach drives.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-charcoal/5 text-charcoal border border-charcoal/10">Education</span>
+              <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-charcoal/5 text-charcoal border border-charcoal/10">Health Camps</span>
+              <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-charcoal/5 text-charcoal border border-charcoal/10">Rural Outreach</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. IMPACT COUNTERS SECTION -->
+    <section id="impact" class="bg-maroon text-ivory py-14 sm:py-16 relative overflow-hidden">
+      <div class="kantha-border w-full opacity-60 absolute top-0 left-0"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="text-center mb-10">
+          <p class="text-xs uppercase tracking-[0.22em] text-saffronLight font-semibold">Placeholder Impact Figures — Easily Customizable</p>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+          <div class="space-y-1">
+            <div class="font-serif text-4xl sm:text-5xl font-bold text-saffronLight"><span class="counter" data-target="1200">0</span>+</div>
+            <div class="text-sm sm:text-base text-ivory/85 font-medium">Women Empowered</div>
+          </div>
+          <div class="space-y-1">
+            <div class="font-serif text-4xl sm:text-5xl font-bold text-saffronLight"><span class="counter" data-target="45">0</span>+</div>
+            <div class="text-sm sm:text-base text-ivory/85 font-medium">Craft Clusters</div>
+          </div>
+          <div class="space-y-1">
+            <div class="font-serif text-4xl sm:text-5xl font-bold text-saffronLight"><span class="counter" data-target="18">0</span>+</div>
+            <div class="text-sm sm:text-base text-ivory/85 font-medium">Training Modules</div>
+          </div>
+          <div class="space-y-1">
+            <div class="font-serif text-4xl sm:text-5xl font-bold text-saffronLight"><span class="counter" data-target="10">0</span>+</div>
+            <div class="text-sm sm:text-base text-ivory/85 font-medium">Years of Grassroots Impact</div>
+          </div>
+        </div>
+      </div>
+      <div class="kantha-border w-full opacity-60 absolute bottom-0 left-0"></div>
+    </section>
+
+    <!-- 6. CRAFT & HERITAGE GALLERY / FILTERABLE SHOWCASE -->
+    <section id="gallery" class="py-16 sm:py-24 bg-ivory">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center space-y-4">
+          <div class="kantha-divider text-xs uppercase tracking-[0.2em] font-semibold text-terracotta">Heritage Showcase</div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-maroon">Crafts &amp; Artisan Workshops</h2>
+          <p class="text-muted text-base sm:text-lg">
+            Explore the diverse art forms nurtured across our training centres and partner artisan clusters.
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mt-10" role="tablist" aria-label="Filter heritage crafts">
+          <button type="button" class="filter-btn active px-4 py-2 rounded-full text-sm font-medium border border-maroon/20 text-maroon hover:border-maroon transition-colors" data-filter="all">All</button>
+          <button type="button" class="filter-btn px-4 py-2 rounded-full text-sm font-medium border border-maroon/20 text-maroon hover:border-maroon transition-colors" data-filter="textiles">Textiles &amp; Kantha</button>
+          <button type="button" class="filter-btn px-4 py-2 rounded-full text-sm font-medium border border-maroon/20 text-maroon hover:border-maroon transition-colors" data-filter="terracotta">Terracotta &amp; Pottery</button>
+          <button type="button" class="filter-btn px-4 py-2 rounded-full text-sm font-medium border border-maroon/20 text-maroon hover:border-maroon transition-colors" data-filter="bamboo">Bamboo &amp; Jute</button>
+          <button type="button" class="filter-btn px-4 py-2 rounded-full text-sm font-medium border border-maroon/20 text-maroon hover:border-maroon transition-colors" data-filter="workshops">Training Workshops</button>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div id="galleryGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7 mt-10">
+
+          <!-- Card 1 -->
+          <article class="craft-card gallery-item rounded-3xl overflow-hidden bg-white border border-maroon/10 shadow-card" data-category="textiles">
+            <div class="h-48 bg-gradient-to-br from-maroon to-terracotta flex items-center justify-center relative p-6 text-center">
+              <span class="absolute top-3 left-3 text-[11px] font-semibold uppercase tracking-wider bg-ivory/90 text-maroon px-3 py-1 rounded-full">Textiles &amp; Kantha</span>
+              <div class="text-saffronLight font-serif italic text-xl">Nakshi Kantha Stitch</div>
+            </div>
+            <div class="p-6">
+              <h3 class="font-serif text-xl font-bold text-maroon mb-2">Hand-Embroidered Kantha Sarees</h3>
+              <p class="text-sm text-muted leading-relaxed">Intricate running-stitch storytelling crafted by women artisans using heritage motifs from rural Bengal.</p>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="craft-card gallery-item rounded-3xl overflow-hidden bg-white border border-maroon/10 shadow-card" data-category="terracotta">
+            <div class="h-48 bg-gradient-to-br from-[#963829] to-[#D99B26] flex items-center justify-center relative p-6 text-center">
+              <span class="absolute top-3 left-3 text-[11px] font-semibold uppercase tracking-wider bg-ivory/90 text-maroon px-3 py-1 rounded-full">Terracotta &amp; Pottery</span>
+              <div class="text-ivory font-serif italic text-xl">Bankura-Inspired Clay</div>
+            </div>
+            <div class="p-6">
+              <h3 class="font-serif text-xl font-bold text-maroon mb-2">Terracotta Decor &amp; Vessels</h3>
+              <p class="text-sm text-muted leading-relaxed">Eco-friendly baked clay artistry shaped by hand for home decor, gifting, and festive collections.</p>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="craft-card gallery-item rounded-3xl overflow-hidden bg-white border border-maroon/10 shadow-card" data-category="bamboo">
+            <div class="h-48 bg-gradient-to-br from-[#5C1F2E] via-[#7A442E] to-[#B84A39] flex items-center justify-center relative p-6 text-center">
+              <span class="absolute top-3 left-3 text-[11px] font-semibold uppercase tracking-wider bg-ivory/90 text-maroon px-3 py-1 rounded-full">Bamboo &amp; Jute</span>
+              <div class="text-saffronLight font-serif italic text-xl">Sustainable Weaves</div>
+            </div>
+            <div class="p-6">
+              <h3 class="font-serif text-xl font-bold text-maroon mb-2">Jute &amp; Bamboo Utility Crafts</h3>
+              <p class="text-sm text-muted leading-relaxed">Biodegradable baskets, bags, and table accents woven by rural Self-Help Group cooperatives.</p>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="craft-card gallery-item rounded-3xl overflow-hidden bg-white border border-maroon/10 shadow-card" data-category="workshops">
+            <div class="h-48 bg-gradient-to-br from-[#431520] to-[#B84A39] flex items-center justify-center relative p-6 text-center">
+              <span class="absolute top-3 left-3 text-[11px] font-semibold uppercase tracking-wider bg-ivory/90 text-maroon px-3 py-1 rounded-full">Training Workshops</span>
+              <div class="text-saffronLight font-serif italic text-xl">Skill Building Studio</div>
+            </div>
+            <div class="p-6">
+              <h3 class="font-serif text-xl font-bold text-maroon mb-2">Tailoring &amp; Design Labs</h3>
+              <p class="text-sm text-muted leading-relaxed">Hands-on pattern making, garment finishing, and quality control training in our Kolkata studio.</p>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="craft-card gallery-item rounded-3xl overflow-hidden bg-white border border-maroon/10 shadow-card" data-category="textiles">
+            <div class="h-48 bg-gradient-to-br from-[#B84A39] to-[#5C1F2E] flex items-center justify-center relative p-6 text-center">
+              <span class="absolute top-3 left-3 text-[11px] font-semibold uppercase tracking-wider bg-ivory/90 text-maroon px-3 py-1 rounded-full">Textiles &amp; Kantha</span>
+              <div class="text-ivory font-serif italic text-xl">Handloom Heritage</div>
+            </div>
+            <div class="p-6">
+              <h3 class="font-serif text-xl font-bold text-maroon mb-2">Natural-Dyed Handloom Stoles</h3>
+              <p class="text-sm text-muted leading-relaxed">Breathable cotton and linen weaves dyed with botanical pigments for modern everyday wear.</p>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="craft-card gallery-item rounded-3xl overflow-hidden bg-white border border-maroon/10 shadow-card" data-category="workshops">
+            <div class="h-48 bg-gradient-to-br from-[#2B2625] to-[#5C1F2E] flex items-center justify-center relative p-6 text-center">
+              <span class="absolute top-3 left-3 text-[11px] font-semibold uppercase tracking-wider bg-ivory/90 text-maroon px-3 py-1 rounded-full">Training Workshops</span>
+              <div class="text-saffronLight font-serif italic text-xl">Digital Literacy</div>
+            </div>
+            <div class="p-6">
+              <h3 class="font-serif text-xl font-bold text-maroon mb-2">Micro-Enterprise &amp; E-Commerce</h3>
+              <p class="text-sm text-muted leading-relaxed">Equipping women entrepreneurs with pricing, packaging, and digital marketing skills.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. STORIES OF CHANGE -->
+    <section id="stories" class="py-16 sm:py-24 bg-ivoryDark border-t border-maroon/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center space-y-4">
+          <div class="kantha-divider text-xs uppercase tracking-[0.2em] font-semibold text-terracotta">Voices from the Field</div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-maroon">Stories of Change</h2>
+          <p class="text-muted text-base sm:text-lg">
+            Sample artisan stories ready to be replaced with UACRI’s real beneficiary testimonials.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-7 mt-12">
+          <!-- Story 1 -->
+          <blockquote class="bg-ivory rounded-3xl p-7 border border-maroon/10 shadow-card flex flex-col justify-between">
+            <p class="font-serif italic text-lg text-charcoal leading-relaxed">
+              “Learning advanced Kantha embroidery at UACRI gave me my first steady income. Today I lead a group of 12 women in our village.”
+            </p>
+            <footer class="mt-6 pt-4 border-t border-maroon/10 flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-terracotta/15 text-terracotta font-serif font-bold flex items-center justify-center">M</div>
+              <div>
+                <div class="font-semibold text-maroon text-sm">Mina Das</div>
+                <div class="text-xs text-muted">Kantha Artisan &amp; SHG Leader</div>
+              </div>
+            </footer>
+          </blockquote>
+
+          <!-- Story 2 -->
+          <blockquote class="bg-ivory rounded-3xl p-7 border border-maroon/10 shadow-card flex flex-col justify-between">
+            <p class="font-serif italic text-lg text-charcoal leading-relaxed">
+              “The tailoring and business workshop helped me open a small boutique from home. I can now support my children’s education with pride.”
+            </p>
+            <footer class="mt-6 pt-4 border-t border-maroon/10 flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-saffron/25 text-maroon font-serif font-bold flex items-center justify-center">R</div>
+              <div>
+                <div class="font-semibold text-maroon text-sm">Rina Mondal</div>
+                <div class="text-xs text-muted">Vocational Trainee Graduate</div>
+              </div>
+            </footer>
+          </blockquote>
+
+          <!-- Story 3 -->
+          <blockquote class="bg-ivory rounded-3xl p-7 border border-maroon/10 shadow-card flex flex-col justify-between">
+            <p class="font-serif italic text-lg text-charcoal leading-relaxed">
+              “With design guidance from UACRI, our terracotta products now reach city exhibitions. Our family craft finally feels valued again.”
+            </p>
+            <footer class="mt-6 pt-4 border-t border-maroon/10 flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-maroon/15 text-maroon font-serif font-bold flex items-center justify-center">S</div>
+              <div>
+                <div class="font-semibold text-maroon text-sm">Soma Pal</div>
+                <div class="text-xs text-muted">Terracotta Craftswoman</div>
+              </div>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. GET INVOLVED / SUPPORT US -->
+    <section id="get-involved" class="py-16 sm:py-24 bg-ivory">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center space-y-4">
+          <div class="kantha-divider text-xs uppercase tracking-[0.2em] font-semibold text-terracotta">Join Our Mission</div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-maroon">How You Can Support UACRI</h2>
+          <p class="text-muted text-base sm:text-lg">
+            Whether you contribute, volunteer your skills, or partner through CSR, every action strengthens a woman artisan’s future.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-7 mt-12">
+          <!-- Donate Card -->
+          <div class="craft-card bg-maroon text-ivory rounded-3xl p-8 shadow-warm flex flex-col justify-between">
+            <div>
+              <div class="text-saffronLight text-xs font-semibold uppercase tracking-widest mb-3">Direct Impact</div>
+              <h3 class="font-serif text-2xl font-bold mb-3">Donate</h3>
+              <p class="text-ivory/85 text-sm leading-relaxed mb-6">
+                Fund sewing machines, craft raw materials, training stipends, and community health drives across West Bengal.
+              </p>
+            </div>
+            <button type="button" onclick="openModal('donate')" class="w-full bg-saffron hover:bg-saffronLight text-maroon font-bold py-3 rounded-full transition-colors">
+              Make a Contribution
+            </button>
+          </div>
+
+          <!-- Volunteer Card -->
+          <div class="craft-card bg-white rounded-3xl p-8 border border-maroon/15 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="text-terracotta text-xs font-semibold uppercase tracking-widest mb-3">Share Your Skills</div>
+              <h3 class="font-serif text-2xl font-bold text-maroon mb-3">Volunteer</h3>
+              <p class="text-muted text-sm leading-relaxed mb-6">
+                Join our weekend workshops in Kolkata to mentor artisans in design, digital literacy, photography, or storytelling.
+              </p>
+            </div>
+            <button type="button" onclick="openModal('volunteer')" class="w-full border-2 border-maroon text-maroon hover:bg-maroon hover:text-ivory font-semibold py-2.5 rounded-full transition-colors">
+              Become a Volunteer
+            </button>
+          </div>
+
+          <!-- CSR Partnership Card -->
+          <div class="craft-card bg-white rounded-3xl p-8 border border-maroon/15 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="text-terracotta text-xs font-semibold uppercase tracking-widest mb-3">Corporate &amp; Institutional</div>
+              <h3 class="font-serif text-2xl font-bold text-maroon mb-3">CSR Partnership</h3>
+              <p class="text-muted text-sm leading-relaxed mb-6">
+                Collaborate on scalable women empowerment cohorts, heritage craft procurement, or corporate gifting orders.
+              </p>
+            </div>
+            <button type="button" onclick="openModal('partner')" class="w-full border-2 border-terracotta text-terracotta hover:bg-terracotta hover:text-ivory font-semibold py-2.5 rounded-full transition-colors">
+              Partner With Us
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CONTACT & FOOTER -->
+    <section id="contact" class="py-16 sm:py-24 bg-ivoryDark border-t border-maroon/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12">
+
+          <!-- Contact Details -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="text-xs uppercase tracking-[0.2em] font-semibold text-terracotta">Get in Touch</div>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-maroon">Connect With UACRI Kolkata</h2>
+            <p class="text-muted leading-relaxed">
+              Have questions about our training centres, craft exhibitions, or partnerships? Reach out to our team—we would love to hear from you.
+            </p>
+
+            <div class="space-y-4 pt-2 text-sm">
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl bg-maroon/10 text-maroon flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </div>
+                <div>
+                  <div class="font-semibold text-maroon">Registered Office (Placeholder)</div>
+                  <div class="text-muted">Kolkata, West Bengal – 7000XX, India</div>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl bg-maroon/10 text-maroon flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </div>
+                <div>
+                  <div class="font-semibold text-maroon">Email</div>
+                  <div class="text-muted">info@uacri-kolkata.org (placeholder)</div>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl bg-maroon/10 text-maroon flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                </div>
+                <div>
+                  <div class="font-semibold text-maroon">Phone</div>
+                  <div class="text-muted">+91 98XXX XXXXX (placeholder)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="lg:col-span-7">
+            <form id="contactForm" class="bg-ivory rounded-3xl p-7 sm:p-9 border border-maroon/10 shadow-card space-y-5">
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-maroon mb-1.5">Full Name</label>
+                  <input id="name" type="text" required placeholder="Your name" class="w-full px-4 py-3 rounded-xl bg-white border border-maroon/15 focus:outline-none focus:border-terracotta text-sm" />
+                </div>
+                <div>
+                  <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-maroon mb-1.5">Email Address</label>
+                  <input id="email" type="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-white border border-maroon/15 focus:outline-none focus:border-terracotta text-sm" />
+                </div>
+              </div>
+              <div>
+                <label for="subject" class="block text-xs font-semibold uppercase tracking-wider text-maroon mb-1.5">Purpose</label>
+                <select id="subject" class="w-full px-4 py-3 rounded-xl bg-white border border-maroon/15 focus:outline-none focus:border-terracotta text-sm">
+                  <option>General Inquiry</option>
+                  <option>Vocational Training / Admission</option>
+                  <option>Craft Purchase / Exhibition</option>
+                  <option>Volunteer / Internship</option>
+                  <option>CSR / Institutional Partnership</option>
+                </select>
+              </div>
+              <div>
+                <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-maroon mb-1.5">Message</label>
+                <textarea id="message" rows="4" required placeholder="Write your message here..." class="w-full px-4 py-3 rounded-xl bg-white border border-maroon/15 focus:outline-none focus:border-terracotta text-sm"></textarea>
+              </div>
+              <button type="submit" class="w-full sm:w-auto bg-maroon hover:bg-maroonDark text-ivory font-semibold px-8 py-3 rounded-full shadow-md transition-all">
+                Send Message
+              </button>
+              <div id="contactSuccess" class="hidden text-sm font-medium text-green-800 bg-green-100 border border-green-200 rounded-xl px-4 py-3">
+                Thank you for reaching out to UACRI! Your message has been received.
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-charcoal text-ivory/85 pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-ivory/15">
+        <div class="max-w-sm">
+          <div class="font-serif text-xl font-bold text-saffronLight">Universal Art &amp; Craft Research Institute</div>
+          <p class="text-xs text-ivory/65 mt-2">Empowering women, preserving Bengal’s craft heritage, and strengthening grassroots communities in Kolkata and beyond.</p>
+        </div>
+
+        <!-- Newsletter Signup -->
+        <form id="newsletterForm" class="w-full md:w-auto flex flex-col sm:flex-row gap-2.5">
+          <input type="email" required placeholder="Join our newsletter (email)" class="px-4 py-2.5 rounded-full bg-ivory/10 border border-ivory/20 text-ivory placeholder-ivory/50 text-sm focus:outline-none focus:border-saffron" />
+          <button type="submit" class="bg-saffron hover:bg-saffronLight text-maroon font-semibold text-sm px-6 py-2.5 rounded-full transition-colors">Subscribe</button>
+        </form>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ivory/60">
+        <p>&copy; <span id="year"></span> Universal Art &amp; Craft Research Institute (UACRI). All rights reserved.</p>
+        <p>Prototype designed for easy customization with final logo, colors &amp; content.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Inquiry / Donation Modal -->
+  <div id="supportModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-ivory rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-maroon/15 relative">
+      <button type="button" onclick="closeModal()" aria-label="Close modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-maroon/10 text-maroon hover:bg-maroon/20 flex items-center justify-center font-bold">
+        &times;
+      </button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Toast Message -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 opacity-0 translate-y-4 pointer-events-none bg-maroon text-ivory text-sm font-medium px-5 py-3 rounded-full shadow-lg">
+    Copied to clipboard!
+  </div>
+
+  <!-- Vanilla JavaScript for Interactivity -->
+  <script>
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Craft & Heritage Gallery Filter
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        galleryItems.forEach((item) => {
+          const match = filter === 'all' || item.dataset.category === filter;
+          item.style.display = match ? 'block' : 'none';
+        });
+      });
+    });
+
+    // Animated Impact Counters on Scroll
+    let countersStarted = false;
+    const impactSection = document.getElementById('impact');
+    const animateCounters = () => {
+      document.querySelectorAll('.counter').forEach((counter) => {
+        const target = parseInt(counter.dataset.target, 10);
+        const duration = 1200;
+        const stepTime = 20;
+        const steps = duration / stepTime;
+        const increment = target / steps;
+        let current = 0;
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= target) {
+            counter.textContent = target.toLocaleString();
+            clearInterval(timer);
+          } else {
+            counter.textContent = Math.floor(current).toLocaleString();
+          }
+        }, stepTime);
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && !countersStarted) {
+          countersStarted = true;
+          animateCounters();
+        }
+      },
+      { threshold: 0.35 }
+    );
+    observer.observe(impactSection);
+
+    // Toast notification helper
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2400);
+    }
+
+    // Safe clipboard copy using execCommand
+    function copyText(text) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast('Copied: ' + text);
+    }
+
+    // Support / Inquiry Modal
+    const modal = document.getElementById('supportModal');
+    const modalContent = document.getElementById('modalContent');
+
+    function openModal(type) {
+      if (type === 'donate') {
+        modalContent.innerHTML = `
+          <h3 id="modalTitle" class="font-serif text-2xl font-bold text-maroon mb-2">Support UACRI</h3>
+          <p class="text-sm text-muted mb-5">Your contribution directly funds women’s vocational training and heritage craft livelihoods. Replace the placeholder bank/UPI details below with your official details.</p>
+          <div class="space-y-3 bg-white rounded-2xl p-4 border border-maroon/10 text-sm">
+            <div class="flex items-center justify-between gap-2">
+              <div><span class="text-muted text-xs block">UPI ID (Placeholder)</span><strong class="text-maroon">uacri.kolkata@upi</strong></div>
+              <button type="button" onclick="copyText('uacri.kolkata@upi')" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-terracotta/10 text-terracotta hover:bg-terracotta/20">Copy</button>
+            </div>
+            <div class="border-t border-maroon/10 pt-3">
+              <div class="text-muted text-xs">Bank Account (Placeholder)</div>
+              <div class="text-charcoal font-medium">Universal Art &amp; Craft Research Institute</div>
+              <div class="text-muted text-xs mt-1">A/C: XXXXXXXXXX &bull; IFSC: XXXXXX0000</div>
+            </div>
+          </div>
+          <button type="button" onclick="closeModal()" class="mt-5 w-full bg-maroon hover:bg-maroonDark text-ivory font-semibold py-2.5 rounded-full">Done</button>
+        `;
+      } else {
+        const heading = type === 'volunteer' ? 'Volunteer With UACRI' : 'CSR / Institutional Partnership';
+        modalContent.innerHTML = `
+          <h3 id="modalTitle" class="font-serif text-2xl font-bold text-maroon mb-2">${heading}</h3>
+          <p class="text-sm text-muted mb-4">Share your details and our Kolkata coordinator will get back to you shortly.</p>
+          <form onsubmit="handleModalSubmit(event)" class="space-y-3">
+            <input type="text" required placeholder="Your Name / Organization" class="w-full px-4 py-2.5 rounded-xl bg-white border border-maroon/15 text-sm focus:outline-none focus:border-terracotta" />
+            <input type="email" required placeholder="Email Address" class="w-full px-4 py-2.5 rounded-xl bg-white border border-maroon/15 text-sm focus:outline-none focus:border-terracotta" />
+            <textarea rows="3" required placeholder="How would you like to collaborate?" class="w-full px-4 py-2.5 rounded-xl bg-white border border-maroon/15 text-sm focus:outline-none focus:border-terracotta"></textarea>
+            <button type="submit" class="w-full bg-terracotta hover:bg-terracottaDark text-ivory font-semibold py-2.5 rounded-full">Submit Inquiry</button>
+          </form>
+        `;
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+    }
+
+    function handleModalSubmit(e) {
+      e.preventDefault();
+      closeModal();
+      showToast('Thank you! Your inquiry has been received.');
+    }
+
+    // Close modal on backdrop click
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    // Contact Form Submission Feedback
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('contactSuccess').classList.remove('hidden');
+      e.target.reset();
+    });
+
+    // Newsletter Submission Feedback
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Subscribed to UACRI updates!');
+    });
+  </script>
+</body>
+</html>
